@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>From Scratch</title>
+        <link rel="stylesheet" href="css/fromscratch.css" />
+    </head>
+    <body>
+        <img class="bird-photo" src="assets/img/prs-bird-photo.avif" alt="Bird photograph" />
+        <main>
+            <h1>My passion for guitar</h1>
+            <div class="guitar-gallery" id="guitar-images" tabindex="-1">
+                <figure>
+                    <img src="assets/img/ibanez-frh10n.jpg" alt="Pink Ibanez FRH10N guitar" />
+                    <figcaption>Classical</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/img/schecter-guitar.jpg" alt="Blue Schecter electric guitar" />
+                    <figcaption>Electric</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/img/yamaha-guitar.webp" alt="Natural wood Yamaha acoustic guitar" />
+                    <figcaption>Acoustic</figcaption>
+                </figure>
+            </div>
+            <div class="guitar-types">
+                <h2>Styles I specialize in:</h2>
+                <ol class="guitar-styles">
+                    <li>
+                        <strong>Electric</strong>
+                        <ul>
+                            <li>Metal</li>
+                            <li>Soul</li>
+                            <li>Jazz</li>
+                            <li>Punk</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Classical</strong>
+                        <ul>
+                            <li>Classical Style</li>
+                            <li>Flamenco</li>
+                            <li>Bossa Nova</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Acoustic</strong>
+                        <ul>
+                            <li>Fingerstyle</li>
+                            <li>Folk</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            <div class="guitar-video">
+                <h2>My favorite guitar performance</h2>
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/32GZ3suxRn4?si=5k-pLtvFzUwOSVq5"
+                    title="My favorite guitar performance"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <hr class="guitar-divider" />
+            <div class="tableauPlaceholder tableau-chart" id="viz1797197012474" role="region" aria-label="Spotify Music Trends">
+                <noscript>
+                    <a href="https://public.tableau.com/shared/QFMR4ZWQY">
+                        <img src="https://public.tableau.com/static/images/QF/QFMR4ZWQY/1_rss.png" alt="Spotify Music Trends dashboard" />
+                    </a>
+                </noscript>
+                <object class="tableauViz" aria-label="Spotify Music Trends dashboard">
+                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                    <param name="embed_code_version" value="3" />
+                    <param name="path" value="shared/QFMR4ZWQY" />
+                    <param name="toolbar" value="yes" />
+                    <param name="static_image" value="https://public.tableau.com/static/images/QF/QFMR4ZWQY/1.png" />
+                    <param name="animate_transition" value="yes" />
+                    <param name="display_static_image" value="yes" />
+                    <param name="display_spinner" value="yes" />
+                    <param name="display_overlay" value="yes" />
+                    <param name="display_count" value="yes" />
+                    <param name="language" value="en-US" />
+                </object>
+            </div>
+        </main>
+        <nav class="page-links" aria-label="Page navigation">
+            <a class="back-to-guitars" href="#guitar-images">Back to guitars</a>
+            <a href="index.html">Home</a>
+            <a href="webapp.html">Games</a>
+        </nav>
+        <script>
+            const tableauPlaceholder = document.getElementById('viz1797197012474');
+            const tableauViz = tableauPlaceholder.querySelector('object');
+            tableauViz.style.width = '100%';
+            tableauViz.style.height = tableauPlaceholder.clientWidth > 500 ? '927px' : '1477px';
+
+            const tableauScript = document.createElement('script');
+            tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            tableauViz.before(tableauScript);
+        </script>
+    </body>
+</html>

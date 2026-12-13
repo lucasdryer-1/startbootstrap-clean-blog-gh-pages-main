@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    background-color: #eee;
+}
+
+.bird-photo {
+    position: sticky;
+    top: 0;
+    display: block;
+    width: 100%;
+    height: 40vh;
+    height: 40svh;
+    object-fit: cover;
+}
+
+main {
+    --vine-width: clamp(3.25rem, 15vw, 11rem);
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: clamp(1rem, 3vw, 2rem) clamp(10rem, 40vh, 24rem);
+    padding-inline: var(--vine-width);
+    background-color: inherit;
+}
+
+main h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(1.75rem, 5vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.guitar-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: clamp(1.5rem, 4.5vw, 4rem) clamp(0.75rem, 2vw, 1.5rem);
+    margin-block-start: clamp(1rem, 3vw, 2rem);
+    scroll-margin-block-start: 1rem;
+}
+
+.guitar-gallery figure {
+    width: min(94%, 18.5rem);
+    margin: 0;
+}
+
+.guitar-gallery img {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    padding: 6px;
+    border: 3px solid #333;
+    border-radius: 0;
+}
+
+.guitar-gallery figcaption {
+    margin-block-start: 0.625rem;
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    text-align: center;
+}
+
+main h2 {
+    margin: 0 0 0.5rem;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+}
+
+.guitar-types {
+    margin-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+
+.guitar-styles {
+    margin: 0;
+    padding-block-end: 1rem;
+    padding-inline-start: 1.5rem;
+    border-bottom: 1px solid #c9c9c9;
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.guitar-styles > li + li {
+    margin-block-start: 0.5rem;
+}
+
+.guitar-styles ul {
+    padding-inline-start: 1.25rem;
+    list-style-type: disc;
+}
+
+.guitar-video {
+    margin-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+
+.guitar-video iframe {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.guitar-divider {
+    margin-block: clamp(1.5rem, 4vw, 3rem);
+    border: 0;
+    border-block-start: 1px solid #c9c9c9;
+}
+
+.tableau-chart {
+    position: relative;
+    max-width: 1400px;
+}
+
+.tableau-chart object.tableauViz {
+    display: none;
+}
+
+.tableau-chart iframe,
+.tableau-chart img {
+    display: block;
+    max-width: 100%;
+}
+
+.page-links {
+    position: fixed;
+    z-index: 2;
+    inset-block-end: 1rem;
+    inset-inline: 0;
+    inline-size: max-content;
+    margin-inline: auto;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.page-links a {
+    padding: 0.5rem 0.75rem;
+    background-color: #333;
+    color: #fff;
+    font: 600 0.875rem / 1.25 system-ui, sans-serif;
+    text-decoration: none;
+}
+
+.page-links a:hover,
+.page-links a:focus-visible {
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 32rem) {
+    .guitar-gallery {
+        grid-template-columns: minmax(0, 16rem);
+        justify-content: center;
+    }
+
+    .guitar-gallery figure {
+        width: 100%;
+    }
+}
+
+main::before,
+main::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: var(--vine-width);
+    background-image: url("../assets/img/rose-vine.png");
+    background-position: center top;
+    background-size: 150% auto;
+    background-repeat: repeat-y;
+    pointer-events: none;
+}
+
+main::before {
+    left: 0;
+}
+
+main::after {
+    right: 0;
+    transform: scaleX(-1);
+}

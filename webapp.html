@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chess and Number Hunt</title>
+    <link rel="stylesheet" href="css/chess.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f5f0e6;
+            color: #222c27;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main { width: min(100% - 2rem, 36rem); margin: clamp(2rem, 8vh, 6rem) auto; }
+        a { color: #285b48; text-underline-offset: 0.2em; }
+        .game {
+            margin-top: 1.25rem;
+            padding: clamp(1.25rem, 5vw, 2.75rem);
+            background: #fffdf8;
+            border: 1px solid #d7ded3;
+            border-top: 6px solid #285b48;
+            border-radius: 1rem;
+            box-shadow: 0 16px 35px #222c2712;
+        }
+        h1 { margin: 0; font: 700 clamp(2.5rem, 9vw, 4rem)/1.05 Georgia, serif; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 700; }
+        .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        input, button { min-height: 3rem; border-radius: 0.5rem; font: inherit; }
+        input { flex: 1 1 8rem; min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid #68796e; }
+        button { padding: 0.5rem 1rem; border: 1px solid #285b48; font-weight: 700; cursor: pointer; }
+        button[type="submit"] { background: #285b48; color: white; }
+        button[type="button"] { background: transparent; color: #285b48; }
+        button:disabled { opacity: 0.55; cursor: default; }
+        :focus-visible { outline: 3px solid #94601b; outline-offset: 3px; }
+        #feedback { min-height: 3.5rem; padding: 0.85rem 1rem; background: #edf3eb; border-radius: 0.5rem; }
+        #history { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="index.html">← Back to home</a>
+        <nav class="game-switch" aria-label="Choose a game">
+            <button id="show-chess" type="button" aria-pressed="true">Chess</button>
+            <button id="show-hunt" type="button" aria-pressed="false">Number Hunt</button>
+        </nav>
+        <section class="game" id="chess" aria-labelledby="chess-title">
+            <h1 id="chess-title">Chess</h1>
+            <p>Play with a friend on this laptop. Select a piece, then its destination.</p>
+            <p id="chess-status" role="status"></p>
+            <div class="chess-board-area">
+                <div id="chess-board" role="group" aria-label="Chessboard"></div>
+                <div id="checkmate-overlay" hidden>
+                    <div class="checkmate-card" role="group" aria-labelledby="checkmate-title">
+                        <h2 id="checkmate-title">Checkmate</h2>
+                        <p id="checkmate-winner"></p>
+                        <button id="checkmate-replay" type="button">Play again</button>
+                        <button id="checkmate-review" type="button">View board</button>
+                    </div>
+                </div>
+            </div>
+            <div id="promotion" hidden>
+                <label for="promotion-piece">Promote pawn to</label>
+                <select id="promotion-piece">
+                    <option value="q">Queen</option>
+                    <option value="r">Rook</option>
+                    <option value="b">Bishop</option>
+                    <option value="n">Knight</option>
+                </select>
+                <button id="confirm-promotion" type="button">Promote</button>
+            </div>
+            <button id="restart-chess" type="button">New chess game</button>
+        </section>
+        <section class="game" id="number-hunt" aria-labelledby="title" hidden>
+            <h1 id="title">Number Hunt</h1>
+            <p>Guess the hidden number from 1 to 100. You have seven tries.</p>
+            <form id="game-form">
+                <label for="guess">Your guess</label>
+                <div class="controls">
+                    <input id="guess" type="number" min="1" max="100" step="1" required>
+                    <button id="submit-guess" type="submit">Guess</button>
+                </div>
+            </form>
+            <p id="feedback" role="status">7 tries remaining.</p>
+            <p id="history">Previous guesses: none</p>
+            <button id="restart" type="button">New game</button>
+        </section>
+    </main>
+    <script>
+        const form = document.querySelector('#game-form');
+        const input = document.querySelector('#guess');
+        const submit = document.querySelector('#submit-guess');
+        const feedback = document.querySelector('#feedback');
+        const guessHistory = document.querySelector('#history');
+        const restart = document.querySelector('#restart');
+        const maxTries = 7;
+        let target;
+        let guesses;
+
+        function startGame() {
+            target = Math.floor(Math.random() * 100) + 1;
+            guesses = [];
+            form.reset();
+            input.disabled = false;
+            submit.disabled = false;
+            feedback.textContent = '7 tries remaining.';
+            guessHistory.textContent = 'Previous guesses: none';
+        }
+
+        function endGame(message) {
+            feedback.textContent = message;
+            input.disabled = true;
+            submit.disabled = true;
+            restart.focus();
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (input.disabled || !form.reportValidity()) return;
+
+            const guess = input.valueAsNumber;
+            if (guesses.includes(guess)) {
+                feedback.textContent = 'You already tried ' + guess + '. Pick another number.';
+                input.select();
+                return;
+            }
+
+            guesses.push(guess);
+            guessHistory.textContent = 'Previous guesses: ' + guesses.join(', ');
+            const remaining = maxTries - guesses.length;
+
+            if (guess === target) {
+                const unit = guesses.length === 1 ? 'try' : 'tries';
+                endGame('You found ' + target + ' in ' + guesses.length + ' ' + unit + '!');
+            } else if (remaining === 0) {
+                endGame('Out of tries! The hidden number was ' + target + '.');
+            } else {
+                const hint = guess < target ? 'Too low.' : 'Too high.';
+                const unit = remaining === 1 ? 'try' : 'tries';
+                feedback.textContent = hint + ' ' + remaining + ' ' + unit + ' remaining.';
+                input.value = '';
+                input.focus();
+            }
+        });
+
+        restart.addEventListener('click', () => {
+            startGame();
+            input.focus();
+        });
+        startGame();
+    </script>
+    <script src="js/chess.js"></script>
+</body>
+</html>

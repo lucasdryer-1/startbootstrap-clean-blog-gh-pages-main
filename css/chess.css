@@ -1,0 +1,49 @@
+.game-switch { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.game-switch button[aria-pressed="true"] { background: #285b48; color: white; }
+.chess-board-area { position: relative; margin-bottom: 1rem; }
+#chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    border: 2px solid #285b48;
+}
+#checkmate-overlay:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    background: #17221dbf;
+}
+.checkmate-card {
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    border-radius: 0.75rem;
+    background: #fffdf8;
+    text-align: center;
+}
+.checkmate-card h2 { margin: 0; font: 700 clamp(1.5rem, 5vw, 2.5rem)/1.1 Georgia, serif; }
+.checkmate-card p { margin: 0.4rem 0 0.75rem; }
+#checkmate-replay { background: #285b48; color: white; }
+#chess-board button {
+    position: relative;
+    aspect-ratio: 1;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f0dfbd;
+    color: #17221d;
+    font: clamp(1rem, 6vw, 2.35rem)/1 "Segoe UI Symbol", sans-serif;
+}
+#chess-board .dark { background: #83a18a; }
+#chess-board .selected { box-shadow: inset 0 0 0 3px #94601b; }
+#chess-board .destination::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border: 2px dashed #24493a;
+    border-radius: 50%;
+    pointer-events: none;
+}
+#chess-board button:focus-visible { z-index: 1; outline-offset: -3px; }
+#promotion { margin-bottom: 1rem; }
